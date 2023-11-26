@@ -1,5 +1,4 @@
-### collection
-a collection refers to a data structure that can hold multiple elements of the same or different data types. Collections are used to store, manipulate, and manage groups of objects. .NET provides several built-in collection types that you can use in your C# applications. These collections are part of the System.Collections and System.Collections.Generic namespaces and include the following:
+a collection refers to a data structure that **can hold multiple elements of the same or different data types. Collections are used to store, manipulate, and manage groups of objects**. .NET provides several built-in collection types that you can use in your C# applications. These collections are part of the System.Collections and System.Collections.Generic namespaces and include the following:
 
 #### 1. Generic Collections:
 Generic Collections work on the specific type specified in the program, whereas non-generic collections work on the object type. 
@@ -7,7 +6,7 @@ Specific type
 Array Size is not fixed
 Elements can be added/removed at runtime.
 **List<T>**
-It can grow or shrink in size as needed and is one of the most commonly used collection types in C#.
+It can grow or shrink in size as needed and is one of the most commonly used collection types in C#. **This is a Indexable collections**
 
        List<int> lst = new List<int>();
        lst.Add(100);
@@ -19,23 +18,24 @@ It can grow or shrink in size as needed and is one of the most commonly used col
         Response.Write(i+"<br>");
        }
 
-**Dictionary<TKey, TValue>**: A Dictionary<TKey, TValue> is a key-value pair collection that allows you to store and retrieve values based on a unique key. It is part of the System.Collections.Generic namespace.
+**Dictionary<TKey, TValue>**: A Dictionary<TKey, TValue> is a** key-value pair collection** that allows you to store and retrieve values based on a unique key. It is part of the System.Collections.Generic namespace.
 
           Dictionary<string, int> ageMap = new Dictionary<string, int>();
           ageMap["Alice"] = 30;
           ageMap["Bob"] = 25;
 
 **Queue<T>:** A Queue<T> is a first-in, first-out (FIFO) collection. Items are added to the back of the queue and removed from the front.
-          Queue<string> queue = new Queue<string>();
-queue.Enqueue("First");
-queue.Enqueue("Second");
 
-**Stack<T>: **A Stack<T> is a last-in, first-out (LIFO) collection. Items are added and removed from the top of the stack.
+          Queue<string> queue = new Queue<string>();
+         queue.Enqueue("First");
+         queue.Enqueue("Second");
+
+**Stack<T>: ** A Stack<T> is a last-in, first-out (LIFO) collection. Items are added and removed from the top of the stack.
           Stack<double> stack = new Stack<double>();
       stack.Push(3.14);
       stack.Push(2.718);
 
-**HashSet<T>: **A HashSet<T> is a collection of unique elements. It ensures that each element is unique and provides efficient operations for testing membership.
+**HashSet<T>: ** A HashSet<T> is a collection of unique elements. It ensures that each element is unique and provides efficient operations for testing membership.
             Stack<double> stack = new Stack<double>();
       stack.Push(3.14);
       stack.Push(2.718);
@@ -57,36 +57,29 @@ BitArray: A BitArray is a collection of bits that can be manipulated efficiently
           
        int[] numbers = { 1, 2, 3, 4, 5 };
 
+#### Difference between Generic & Non Generic collection
 
-Non-Generic Collections (e.g., Arrays):
-Type Safety:
+Feature | Non-Generic    (Arrays) | Generic    (List<T>)
+-- | -- | --
+Type   Safety | Not type-safe; elements can be of   any type. | Type-safe; elements are of a   specific type.
+Compile-Time   Safety | No compile-time type checking. | Compile-time type checking.
+Performance | Generally fast and   memory-efficient. | Slightly less performant due to   boxing and unboxing when dealing with value types. Can be slower for complex   operations.
+Size   Flexibility | Fixed size; cannot be changed   after creation. | Dynamic size; can grow or shrink   as needed.
+Ease   of Use | Less convenient syntax; requires   explicit casting. | More convenient syntax; no   explicit casting needed.
+Readability | Can be less readable due to   casting. | More readable due to type   inference.
+Usage | Simple scenarios, where a fixed   size is acceptable. | Preferred in most scenarios due to   flexibility and type safety.
+Examples | csharp int[] numbers   = { 1, 2, 3, 4, 5 }; | csharp   List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
 
-Non-generic collections, like arrays, are not type-safe at compile-time. You can store elements of any type in an array.
-Fixed Type:
 
-The type of elements in an array is fixed at the time of creation. All elements must be of the same type.
-Size:
 
-Arrays have a fixed size, and once created, the size cannot be changed.
-Performance:
+<!--EndFragment-->
+</body>
 
-Arrays can be more performant for simple scenarios because they have a fixed size and are optimized for direct element access.
-Generic Collections (e.g., List<T>):
-Type Safety:
+</html>
 
-Generic collections offer strong type safety at compile-time. The type of elements is specified when creating the collection, and attempting to add an element of the wrong type results in a compile-time error.
-Dynamic Size:
 
-Generic collections, such as List<T>, can dynamically grow or shrink in size, providing more flexibility than arrays.
-Flexibility:
 
-You can store elements of different types in a generic collection, allowing for more flexibility in data structures.
-Ease of Use:
 
-Generic collections provide more functionality and methods compared to non-generic collections, making them easier to use for common operations like adding, removing, and searching for elements.
-LINQ Support:
-
-Generic collections seamlessly integrate with Language Integrated Query (LINQ), providing powerful querying capabilities.
 
 Arrays:
 Contiguous Memory:
