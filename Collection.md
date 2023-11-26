@@ -72,18 +72,8 @@ Examples | csharp int[] numbers   = { 1, 2, 3, 4, 5 }; | csharp   List<int> numb
 
 
 
-<!--EndFragment-->
-</body>
-
-</html>
-
-
-
-
-
 Arrays:
 Contiguous Memory:
-
 Arrays store elements in contiguous memory locations. The elements are placed one after another in memory, allowing for efficient direct access to any element using indexing.
 Fixed Size:
 
