@@ -1,0 +1,58 @@
+## Generic
+
+**What are the iterators in c#?**
+
+**Difference between IEnumerable, ICollection, and IList** 
+
+There are Generic interfaces used for iteration. these interfaces are available in the System.Collections.Generic
+
+#### IEnumerable<T>:
+Purpose: Represents a collection of objects that can be enumerated (iterated) one at a time. **It is the base interface for all generic collections in C#.** It fetches details from the database, in the first hit it retrieves all the data of the table and then applies the filter.
+it has a basic feature to iterate through the list of items/objects. It has only one method GetEnumerator which only allows us to read values in the list so here we get only read functionality.
+
+```C#
+public interface IEnumerable<out T> : IEnumerable
+{
+    IEnumerator<T> GetEnumerator();
+}
+```
+#### ICollection<T>:
+It implements IEnumberable but it has additional functionality to add/remove items from the list.
+
+```C#
+public interface ICollection<T> : IEnumerable<T>, IEnumerable
+{
+    void Add(T item);
+    void Clear();
+    bool Contains(T item);
+    // ... other methods
+}
+```
+
+#### IList<T>:
+It implements ICollection but it has the additional functionality of indexing items from the list.
+
+```C#
+public interface IList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
+{
+    T this[int index] { get; set; }
+    int IndexOf(T item);
+    void Insert(int index, T item);
+    // ... other methods
+}
+```
+for more details [When to use - IEnumerable vs IList vs ICollection?](https://www.youtube.com/watch?v=YYZo1l74JE0)
+
+**Difference between IEnumerable and IQueriable** 
+
+#### IQueryable<T>:
+It implements IEnumberable. It retrieves the list from the database as per condition. This interface is used in LINQ to query data sources.
+
+```C#
+public interface IQueryable<out T> : IEnumerable<T>, IEnumerable, IQueryable
+{
+    // ... other members related to LINQ
+}
+
+```
+for more details [IEnumerable vs IList vs IQueryable](https://www.youtube.com/watch?v=J2u1DmnE9mU)
