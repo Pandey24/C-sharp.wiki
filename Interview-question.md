@@ -1,4 +1,14 @@
 ## Generic
+Generic means the general form, not specific.
+In C#, classname<T> ,T is a parameter.
+
+public class Deserializer<T>
+{
+public I Deserialiser(string json)
+{
+return JsonConvert.DeserializedObject<T>(json) 
+}
+}
 
 **What are the iterators in c#?**
 
@@ -56,3 +66,20 @@ public interface IQueryable<out T> : IEnumerable<T>, IEnumerable, IQueryable
 
 ```
 for more details [IEnumerable vs IList vs IQueryable](https://www.youtube.com/watch?v=J2u1DmnE9mU)
+
+**Difference between Generic and non-generic.** 
+**Difference between List<T> and array. ** 
+
+#### Arrays:
+Arrays: Arrays are a basic form of collection in C#. They can hold elements of the same type and have a fixed size. 
+
+```C#
+public interface IQueryable<out T> : IEnumerable<T>, IEnumerable, IQueryable
+{
+    // ... other members related to LINQ
+}
+
+```
+
+
+
