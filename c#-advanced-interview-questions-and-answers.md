@@ -46,7 +46,7 @@ Type of delegate:
 ### 1.Single delegate :
 it can be used to invoke a single method. it store at a time single method.when assigne other method then it overright.
 Example :
-``C#
+```C#
 public int add(int num1,int num2)
 {
 return num1+num1;
@@ -74,7 +74,7 @@ calculate+=add;
 calculate+=subtract;
 calculate(5,10); // this will return 15 and 05
 ```
-### Generic delegate:
+### 3.Generic delegate:
 1. Func
 it store which have zero to 16 parameters.Method must have a single output.
 ```c#
