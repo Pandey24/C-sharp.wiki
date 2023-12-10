@@ -30,7 +30,7 @@ public interface ICollection<T> : IEnumerable<T>, IEnumerable
 ```
 
 #### IList<T>:
-It implements ICollection but it has the additional functionality of indexing items from the list.
+It implements ICollection but it has the additional functionality of indexing items from the list. Supports index-based access to elements.
 
 ```C#
 public interface IList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
@@ -46,7 +46,7 @@ for more details [When to use - IEnumerable vs IList vs ICollection?](https://ww
 **Difference between IEnumerable and IQueriable** 
 
 #### IQueryable<T>:
-It implements IEnumberable. It retrieves the list from the database as per condition. This interface is used in LINQ to query data sources.
+It implements IEnumberable. It retrieves the list from the database as per condition.  Specifically designed for querying data using LINQ with support for deferred execution.
 
 ```C#
 public interface IQueryable<out T> : IEnumerable<T>, IEnumerable, IQueryable
