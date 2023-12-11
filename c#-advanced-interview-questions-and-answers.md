@@ -88,7 +88,7 @@ multiParam(5,10);// this will return 15 and 05
 2.Action
 an action delegate is used to hold a method that has a void return type.parameter can be 0 to 16;
 ```c#
-//declear a generic delegate
+//declare a generic delegate
 Action  actiondele= printText; // public void printText() {return "single";}
 Action<string>  actiondele2= printText; // public void printText( string print) {return print;}
 //call
@@ -101,3 +101,41 @@ it takes only one input and only boolean return type
 Predicate<int> predicate=Isnumber;//public bool Isnumber(int num) { return true;}
  predicate(5);
 ````
+
+###Extension methods
+ Enable you to add methods to existing functions without derivation or modification.these are always static but used as normal methods. we pass existing classes using this keyword.
+
+```c#
+//Extends: How to extend features in an existing class without breaking any change in an existing class
+using System;
+
+namespace HelloWorld
+{
+public  static class StringHelper
+{
+public static string ToTitleCase(this string Name)
+{
+return System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(Name);
+}
+}
+
+  class Program
+  {
+    static void Main(string[] args)
+    {
+    var str="suraj pandey";
+      Console.WriteLine(str.ToTitleCase());    
+    }
+  }
+}
+//Output
+//Suraj Pandey
+```
+Tuple
+tuple is used to return multiple value from methods
+```C#
+public (int,string,double) GetValues()
+{
+return (10,"Hello",12.50);
+}
+```
