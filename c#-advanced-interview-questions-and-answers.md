@@ -103,6 +103,7 @@ Predicate<int> predicate=Isnumber;//public bool Isnumber(int num) { return true;
 ````
 
 ###Extension methods
+
  Enable you to add methods to existing functions without derivation or modification.these are always static but used as normal methods. we pass existing classes using this keyword.
 
 ```c#
@@ -137,5 +138,44 @@ tuple is used to return multiple value from methods
 public (int,string,double) GetValues()
 {
 return (10,"Hello",12.50);
+}
+```
+### Dependency Injection 
+it is a software design pattern that enables the development of loosely coupled code. Dependency Injection is decoupled the dependent object. objects are instantiated on the run time.
+it can be achieved in three types: 
+Constructor injection 
+method injection 
+property injection 
+
+in .net core support, constructor dependency is widely used.
+
+In .NET Core Dependency Injection, the lifetime of a registered service can be controlled using different lifetimes, which are specified when you register the service. The three most common lifetimes are Transient, Scoped, and Singleton. 
+#### Transient 
+Transient services are created each time they are requested, meaning a new instance is provided every time the service is needed.
+ ```c#
+// In Startup.cs
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddTransient<IMyTransientService, MyTransientService>();
+}
+```
+
+#### Scoped 
+Scoped services are created once per request. They are used in the context of a single HTTP request and are shared across all components that participate in the handling of that request.
+ ```c#
+// In Startup.cs
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddScoped<IMyTransientService, MyTransientService>();
+}
+```
+
+#### Singleton
+Singleton services are created the first time they are requested and are reused for the lifetime of the application.
+ ```c#
+// In Startup.cs
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddSingleton<IMyTransientService, MyTransientService>();
 }
 ```
