@@ -179,3 +179,79 @@ public void ConfigureServices(IServiceCollection services)
     services.AddSingleton<IMyTransientService, MyTransientService>();
 }
 ```
+#### How do you implement a cache in the asp.net core
+#### How do you improve the performance of API
+Caching is a powerful technique for improving the performance of your ASP.NET Core API by storing frequently requested data in memory. This helps reduce the need to repeatedly fetch data from slower data sources, such as databases or external APIs. ASP.NET Core provides various caching mechanisms that you can leverage to enhance your API's performance. Here's a basic guide on using caching in ASP.NET Core:
+####In-Memory Caching:
+ASP.NET Core includes an in-memory caching system that stores data in the application's memory. This is suitable for scenarios where you want to cache data for a short duration within the scope of the application.
+```c#
+//Startup.cs file, within the ConfigureServices method,
+services.AddMemoryCache();
+
+//in controller 
+private readonly IMemoryCache _memoryCache;
+
+public YourController(IMemoryCache memoryCache)
+{
+    _memoryCache = memoryCache;
+}
+
+public IActionResult Get()
+{
+    // Check if data is in cache
+    if (!_memoryCache.TryGetValue("YourCacheKey", out YourDataModel data))
+    {
+        // Data not in cache, fetch it from the source
+        data = GetDataFromSource();
+
+        // Set the data in cache with a specific expiration time
+        _memoryCache.Set("YourCacheKey", data, TimeSpan.FromMinutes(10));
+    }
+
+    return Ok(data);
+}
+
+```
+#### Distributed Caching:
+If you have a distributed environment with multiple server instances, you might want to use a distributed cache to share cached data across different servers.
+ *install the appropriate NuGet package
+
+```C#
+//Startup.cs file, within the ConfigureServices method, configure the 
+services.AddDistributedRedisCache(options =>
+{
+    options.Configuration = "your-redis-connection-string";
+    options.InstanceName = "your-instance-name";
+});
+
+
+//Inject IDistributedCache into your controllers or services and use it similarly to in-memory caching.
+private readonly IDistributedCache _distributedCache;
+
+public YourController(IDistributedCache distributedCache)
+{
+    _distributedCache = distributedCache;
+}
+
+public IActionResult Get()
+{
+    // Check if data is in cache
+    var cachedData = _distributedCache.GetString("YourCacheKey");
+
+    if (cachedData == null)
+    {
+        // Data not in cache, fetch it from the source
+        var data = GetDataFromSource();
+
+        // Set the data in cache with a specific expiration time
+        _distributedCache.SetString("YourCacheKey", SerializeData(data), new DistributedCacheEntryOptions
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10)
+        });
+
+        return Ok(data);
+    }
+
+    return Ok(DeserializeData(cachedData));
+}
+```
