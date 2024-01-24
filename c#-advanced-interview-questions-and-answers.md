@@ -41,7 +41,9 @@ Serialization is the process of translating a data structure or object state int
 
 
 ## Delegate:
- a delegate is a type that represents reference to methods with a particular parameter list and reference type.
+
+Delegates in C# serve as a powerful mechanism for implementing callback functions, event handling, and Decoupling of the method. 
+a delegate is a type that represents reference to methods with a particular parameter list and reference type.
 Type of delegate:
 ### 1.Single delegate :
 it can be used to invoke a single method. it store at a time single method.when assigne other method then it overright.
@@ -76,17 +78,17 @@ calculate(5,10); // this will return 15 and 05
 ```
 ### 3.Generic delegate:
 1. Func
-it store which have zero to 16 parameters.Method must have a single output.
+it store which have zero to 16 parameters. Method must have a single output.It's last parameter is return type.
 ```c#
 //declear a generic delegate
 Func<double> singleParam=getpi; //public double getpi() { return 2.5;}
-Func<int,int,int> multiParam=add; // fisrt int is out and remaining is output
+Func<int,int,int> multiParam=add; // first int is out and remaining is output
 //call 
 singleParam();
 multiParam(5,10);// this will return 15 and 05
 ```
 2.Action
-an action delegate is used to hold a method that has a void return type.parameter can be 0 to 16;
+an action delegate is used to hold a method that has a void return type.
 ```c#
 //declare a generic delegate
 Action  actiondele= printText; // public void printText() {return "single";}
