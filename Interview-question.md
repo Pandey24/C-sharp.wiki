@@ -2,6 +2,58 @@
 Generic means the general form, not specific.
 In C#, classname<T> ,T is a parameter.
 
+Generic Method
+
+```C#
+using System;
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+        var res1 = Cal.AreEquals<int>(10, 5);
+        var res2 = Cal.AreEquals<string>("ram", "ram");
+
+        Console.WriteLine(res1);
+        Console.WriteLine(res2);
+    }
+}
+
+public class Cal
+{
+    public static bool AreEquals<T>(T val1, T val2)
+    {
+        return val1.Equals(val2);
+    }
+}
+```
+* Generic class
+
+```C#
+using System;
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+        var res1= Cal<int>.AreEquals(10,5);
+var res2=Cal<string>.AreEquals("ram","ram");
+        Console.WriteLine (res1);
+          Console.WriteLine (res2);
+    }
+}
+
+public class Cal<T>
+{
+    public static bool AreEquals(T val1,T val2)
+    {
+     return val1.Equals(val2);
+    }
+}
+
+
+//Example - 2
+
 public class Deserializer<T>
 {
 public I Deserialiser(string json)
@@ -9,6 +61,8 @@ public I Deserialiser(string json)
 return JsonConvert.DeserializedObject<T>(json) 
 }
 }
+```
+## Generic interface
 
 **What are the iterators in c#?**
 
@@ -53,7 +107,9 @@ public interface IList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 ```
 for more details [When to use - IEnumerable vs IList vs ICollection?](https://www.youtube.com/watch?v=YYZo1l74JE0)
 
-**Difference between IEnumerable and IQueriable** 
+### Difference between 
+
+**IEnumerable and IQueriable** 
 
 #### IQueryable<T>:
 It implements IEnumberable. It retrieves the list from the database as per condition.  Specifically designed for querying data using LINQ with support for deferred execution.
@@ -80,6 +136,10 @@ public interface IQueryable<out T> : IEnumerable<T>, IEnumerable, IQueryable
 }
 
 ```
+
+*Array and Array list
+
+![image](https://github.com/user-attachments/assets/2df3d1b2-ca67-48d7-b0be-3c15433e7f17)
 
 
 
