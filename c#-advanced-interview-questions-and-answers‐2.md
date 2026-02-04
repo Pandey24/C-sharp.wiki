@@ -39,6 +39,55 @@ class DerivedClass : BaseClass
 }
 
 ```
+<html>
+<body>
+
+Feature | ref | out | in
+-- | -- | -- | --
+Initialization required | ✔ Yes | ❌ No | ✔ Yes
+Method must assign | ❌ No | ✔ Yes | ❌ No
+Can modify value | ✔ Yes | ✔ Yes | ❌ No
+Direction | In/Out | Out only | In only
+Typical use | Update value | Return data | Performance
+
+</body>
+</html>
+
+```c#
+
+void Print(in int x)
+{
+    // x = 10; ❌ compile-time error
+    Console.WriteLine(x);
+}
+
+int a = 20;
+Print(in a);
+
+
+//
+void GetData(out int x)
+{
+    x = 100;
+}
+
+int a;
+GetData(out a);
+Console.WriteLine(a); // 100
+
+
+//
+void Update(ref int x)
+{
+    x = x + 10;
+}
+
+int a = 5;
+Update(ref a);
+Console.WriteLine(a); // 15
+
+
+```
 ### SOLID Principle:
 * S: Single Responsibility Principle (SRP): one class has only one reason to change.
 * O: Open/Close Principle (OCP): class open for extension but closed for modification.  
