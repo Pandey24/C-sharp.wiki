@@ -34,7 +34,65 @@ Objects that survived one or more garbage collection cycles.
 
 **These are promoted to Generation 1.Long-lived Objects (Generation 2):**
 Objects that have survived multiple garbage collection cycles. These are promoted to Generation 2. basically only global variables are available here.
- 
+
+### IDisposable vs Finalizer (Destructor)
+IDisposable (Dispose() method)
+What it is
+
+Used to manually release unmanaged resources
+
+Called explicitly by developer
+
+Deterministic cleanup ✅
+```c#
+public class FileLogger : IDisposable
+{
+    private FileStream _stream;
+
+    public FileLogger()
+    {
+        _stream = new FileStream("log.txt", FileMode.Create);
+    }
+
+    public void Dispose()
+    {
+        _stream.Dispose();
+    }
+}
+
+using (var logger = new FileLogger())
+{
+    // work
+} // Dispose called automatically here
+
+```
+### Finalizer (~ClassName())
+
+What it is
+
+Called by Garbage Collector
+
+Non-deterministic ❌
+
+Used as a safety net only
+```c#
+Example
+public class FileLogger
+{
+    ~FileLogger()
+    {
+        // cleanup unmanaged resources
+    }
+}
+
+```
+📌 Key points
+
+You don’t control when it runs
+
+Slower (extra GC cycle)
+
+Should NOT be relied on
 ## Serialization DeSerialization:
 Serialization is the process of translating a data structure or object state into a format (json) that can be stored or transmitted
 ![serialization](https://github.com/Pandey24/C-sharp/assets/66694689/78347685-5a0f-4a31-a5de-ed5750d5fa72)
